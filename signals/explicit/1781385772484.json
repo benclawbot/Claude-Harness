@@ -1,0 +1,7 @@
+{
+  "task": "test-task",
+  "signal": "quality",
+  "value": 0.8,
+  "note": "test note",
+  "timestamp": 1781385772484
+}
