@@ -1,8 +1,84 @@
 {
   "version": 1,
-  "baseline_established": false,
-  "baseline_runs": 0,
-  "current": null,
-  "history": [],
+  "baseline_established": true,
+  "baseline_runs": 2,
+  "current": {
+    "typeScores": {
+      "coding": 0.5,
+      "research": 0.5,
+      "review": 0.5
+    },
+    "weighted": 0.5
+  },
+  "history": [
+    {
+      "run_id": "2026-06-13T21-14-39-893Z",
+      "timestamp": 1781385279895,
+      "results": [
+        {
+          "name": "coding-sample-1.md",
+          "type": "coding",
+          "result": "partial"
+        },
+        {
+          "name": "coding-sample-2.md",
+          "type": "coding",
+          "result": "partial"
+        },
+        {
+          "name": "research-sample-1.md",
+          "type": "research",
+          "result": "partial"
+        },
+        {
+          "name": "review-sample-1.md",
+          "type": "review",
+          "result": "partial"
+        }
+      ],
+      "score": {
+        "typeScores": {
+          "coding": 0.5,
+          "research": 0.5,
+          "review": 0.5
+        },
+        "weighted": 0.5
+      }
+    },
+    {
+      "run_id": "2026-06-13T21-14-54-821Z",
+      "timestamp": 1781385294823,
+      "results": [
+        {
+          "name": "coding-sample-1.md",
+          "type": "coding",
+          "result": "partial"
+        },
+        {
+          "name": "coding-sample-2.md",
+          "type": "coding",
+          "result": "partial"
+        },
+        {
+          "name": "research-sample-1.md",
+          "type": "research",
+          "result": "partial"
+        },
+        {
+          "name": "review-sample-1.md",
+          "type": "review",
+          "result": "partial"
+        }
+      ],
+      "score": {
+        "typeScores": {
+          "coding": 0.5,
+          "research": 0.5,
+          "review": 0.5
+        },
+        "weighted": 0.5
+      }
+    }
+  ],
   "rollback_count": 0
 }

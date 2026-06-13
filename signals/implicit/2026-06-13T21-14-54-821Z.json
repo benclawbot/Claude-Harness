@@ -1,0 +1,11 @@
+{
+  "run_id": "2026-06-13T21-14-54-821Z",
+  "task": "review-sample-1.md",
+  "eval": "review-sample-1.md",
+  "type": "review",
+  "result": "partial",
+  "build_ok": true,
+  "test_pass": true,
+  "tokens_used": 0,
+  "duration_seconds": 0
+}
