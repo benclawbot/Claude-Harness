@@ -1,0 +1,22 @@
+# Research Workflow Variant
+
+version: 1
+name: research
+task_type: research
+
+steps:
+  - id: clarify
+    description: Clarify the research question
+    tools: []
+
+  - id: search
+    description: Search for relevant sources
+    tools: [WebSearch, WebFetch, Grep]
+
+  - id: synthesize
+    description: Synthesize findings
+    tools: []
+
+  - id: cite
+    description: Cite sources and summarize
+    tools: []

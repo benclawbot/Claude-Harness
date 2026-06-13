@@ -1,0 +1,20 @@
+# Default Tool Set
+
+tools:
+  - Read
+  - Edit
+  - Write
+  - Bash
+  - Glob
+  - Grep
+  - Agent
+  - TaskCreate
+  - TaskUpdate
+  - TaskList
+  - TaskGet
+  - WebFetch
+  - WebSearch
+
+# Tool ordering matters — preferred tools appear first
+# Disabled tools can be moved to the `disabled` list
+disabled: []

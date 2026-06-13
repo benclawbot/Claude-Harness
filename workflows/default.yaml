@@ -1,0 +1,31 @@
+# Default Workflow
+
+version: 1
+name: default
+
+steps:
+  - id: understand
+    description: Understand the task and clarify requirements
+    tools: [Read, Glob, Grep]
+
+  - id: plan
+    description: Plan the approach before writing code
+    tools: [Agent]
+    agent: planner
+
+  - id: implement
+    description: Implement the solution
+    tools: [Write, Edit, Bash]
+
+  - id: test
+    description: Verify with tests
+    tools: [Bash]
+
+  - id: review
+    description: Review for correctness and security
+    tools: [Agent]
+    agent: code-reviewer
+
+  - id: finalize
+    description: Final verification and cleanup
+    tools: [Bash]

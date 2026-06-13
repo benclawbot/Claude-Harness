@@ -1,0 +1,17 @@
+# Hook Configurations
+
+hooks:
+  pre_tool_use: []
+  post_tool_use: []
+  session_start: []
+  session_end: []
+
+# Session start hooks — run at session start
+session_start_hooks:
+  - hook: ctx-search
+    description: Query prior decisions and context before starting
+
+# Session end hooks — run at session end
+session_end_hooks:
+  - hook: record-signals
+    description: Record implicit signals after task completion

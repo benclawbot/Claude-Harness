@@ -1,0 +1,23 @@
+# Review Workflow Variant
+
+version: 1
+name: review
+task_type: review
+
+steps:
+  - id: read-changes
+    description: Read and understand the changes
+    tools: [Read, Bash]
+
+  - id: correctness
+    description: Review for correctness
+    tools: [Agent]
+
+  - id: security
+    description: Review for security issues
+    tools: [Agent]
+    agent: security-reviewer
+
+  - id: feedback
+    description: Provide actionable feedback
+    tools: []

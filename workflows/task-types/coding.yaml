@@ -1,0 +1,27 @@
+# Coding Workflow Variant
+
+version: 1
+name: coding
+task_type: coding
+
+steps:
+  - id: understand
+    description: Understand the coding task
+    tools: [Read, Glob]
+
+  - id: tdd
+    description: TDD approach — write test first
+    tools: [Write, Bash]
+
+  - id: implement
+    description: Implement to pass tests
+    tools: [Write, Edit]
+
+  - id: verify
+    description: Run tests and verify
+    tools: [Bash]
+
+  - id: review
+    description: Security and quality review
+    tools: [Agent]
+    agent: code-reviewer
