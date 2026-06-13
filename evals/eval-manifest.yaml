@@ -1,6 +1,10 @@
 # Eval Manifest
 
 version: 1
-updated: null
+updated: 2026-06-13T00:00:00.000Z
 
-cases: []
+cases:
+  - coding-sample-1.md
+  - coding-sample-2.md
+  - research-sample-1.md
+  - review-sample-1.md

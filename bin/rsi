@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/**
+ * RSI — Rust Self-Improver CLI
+ * Self-improving harness for Claude Code
+ */
+
+const { readFileSync, writeFileSync, readdirSync, statSync } = require('fs');
+const { join, dirname, basename } = require('path');
+const { execSync } = require('child_process');
+
+const HARNESS_DIR = process.env.RSI_DIR || join(process.env.HOME || process.env.USERPROFILE, '.claude', 'harness');
+
+const COMMANDS = {
+  'eval run':     { desc: 'Run all eval cases', mod: 'eval-runner' },
+  'eval score':   { desc: 'Show score history', mod: 'eval-runner' },
+  'eval generate':{ desc: 'Generate eval cases from history', mod: 'eval-generator' },
+  'mutate':       { desc: 'Run mutation cycle', mod: 'mutator' },
+  'rollback':     { desc: 'Rollback to previous state', mod: 'rollback' },
+  'signal add':   { desc: 'Add explicit signal', mod: 'signal-store' },
+  'signal list':  { desc: 'List all signals', mod: 'signal-store' },
+  'history':      { desc: 'Show mutation history', mod: 'history' },
+  'test sanity':   { desc: 'Verify harness structure', mod: 'test-sanity' },
+  'cron install':  { desc: 'Install nightly cron', mod: 'cron' },
+  'cron uninstall':{ desc: 'Remove nightly cron', mod: 'cron' },
+  'cron status':   { desc: 'Show cron status', mod: 'cron' },
+};
+
+function usage() {
+  console.error('rsi — Rust Self-Improver CLI');
+  console.error('');
+  console.error('Usage: rsi <command> [options]');
+  console.error('');
+  console.error('Commands:');
+  for (const [cmd, { desc }] of Object.entries(COMMANDS)) {
+    console.error(`  rsi ${cmd.padEnd(16)} — ${desc}`);
+  }
+  console.error('');
+  console.error('Options:');
+  console.error('  --help, -h   Show help');
+  console.error('  --version     Show version');
+  process.exit(1);
+}
+
+function version() {
+  console.log('rsi v0.1.0');
+  process.exit(0);
+}
+
+function loadMod(mod) {
+  try {
+    return require(join(HARNESS_DIR, 'lib', `${mod}.js`));
+  } catch (e) {
+    console.error(`Error loading lib/${mod}.js: ${e.message}`);
+    process.exit(1);
+  }
+}
+
+function main() {
+  const args = process.argv.slice(2);
+
+  if (args.includes('--version')) return version();
+  if (args.includes('--help') || args.includes('-h')) return usage();
+  if (args.length === 0) return usage();
+
+  const cmd = args.slice(0, 2).join(' ');
+  const rest = args.slice(2);
+
+  if (COMMANDS[cmd]) {
+    const { mod } = COMMANDS[cmd];
+    const module = loadMod(mod);
+    module.run(rest);
+  } else {
+    // Try single-word commands
+    const single = args[0];
+    const match = Object.entries(COMMANDS).find(([k]) => k.startsWith(single + ' '));
+    if (match) {
+      const { mod } = match[1];
+      const module = loadMod(mod);
+      module.run(rest);
+    } else {
+      console.error(`Unknown command: ${single}`);
+      usage();
+    }
+  }
+}
+
+main();
