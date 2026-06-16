@@ -1,0 +1,35 @@
+{
+  "root": ".",
+  "mutation": {
+    "allowRemotePush": false,
+    "allowHistoryRewrite": false,
+    "allowEvalMutation": false,
+    "allowRebaseline": false,
+    "stateFile": "history/current-mutation.json",
+    "minImprovement": 0.05,
+    "maxRegression": -0.03
+  },
+  "protectedPaths": [
+    ".git/**",
+    "evals/eval-manifest.yaml",
+    "evals/cases/**",
+    "scores/eval-scores.json",
+    "harness.config.json",
+    "tools/hooks.yaml"
+  ],
+  "frozenInvariants": [
+    "evals/eval-manifest.yaml",
+    "evals/cases/**",
+    "scores/eval-scores.json"
+  ],
+  "review": {
+    "required": true,
+    "lenses": [
+      "correctness",
+      "regression-risk",
+      "scope-safety",
+      "no-fabrication",
+      "maintainability"
+    ]
+  }
+}

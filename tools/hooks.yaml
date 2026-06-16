@@ -1,7 +1,10 @@
 # Hook Configurations
 
 hooks:
-  pre_tool_use: []
+  pre_tool_use:
+    - hook: gate-guard
+      command: node lib/gate-guard.js
+      description: Block unsafe git commands, protected-path edits, and writes outside the harness root
   post_tool_use: []
   session_start: []
   session_end: []
