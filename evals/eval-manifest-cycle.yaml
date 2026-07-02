@@ -1,0 +1,11 @@
+# Eval Manifest — Mutation Cycle Subset
+# Tiny manifest for fast cycle eval re-runs. Use the full fast manifest
+# for production baselines; this one is sized for sub-2-minute cycles.
+
+version: 1
+updated: 2026-07-02T13:55:00.000Z
+
+cases:
+  - coding-clone-the-updated-repo-and-mak.md
+  - coding-verify-the-fix-works.md
+  - coding-add-the-possibility-to-edit-as.md
