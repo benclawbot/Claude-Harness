@@ -125,3 +125,67 @@ content
   assert.match(out.content, /\n$/);
   assert.doesNotMatch(out.content, /\n\n\n$/);
 });
+
+test('lenient fallback extracts from markdown-style output with a fenced block', () => {
+  const out = parseCandidate(`**What changed and why**
+
+\`prompts/task/coding.md\` is the highest-leverage target — 78% of recent
+sessions are coding, and the top three correction themes ("nos" 212×,
+"less" 94×, "verify" 140×) all map to gaps in the coding task prompt.
+
+\`\`\`
+# Coding Task Prompt
+
+## Verify before claiming done
+Run the tests. Read the output. Don't reason about what should happen —
+observe what does happen.
+
+## Honor explicit "no" constraints
+When the user says "no X", that means no X. Don't include X "for safety."
+\`\`\`
+`);
+  assert.ok(out);
+  assert.equal(out.file, 'prompts/task/coding.md');
+  assert.match(out.content, /Coding Task Prompt/);
+  assert.match(out.content, /Verify before claiming done/);
+});
+
+test('lenient fallback extracts explicit plausibility', () => {
+  const out = parseCandidate(`I propose changing \`prompts/foo.md\`:
+
+plausibility: 0.7
+
+\`\`\`
+# new content for the prompts/foo.md file
+this is a substantial replacement that goes on for many lines
+to ensure the parser sees enough content to treat this as a real
+candidate rather than a tiny code snippet example in prose.
+\`\`\`
+`);
+  assert.ok(out);
+  assert.equal(out.file, 'prompts/foo.md');
+  assert.equal(out.plausibility, 0.7);
+});
+
+test('lenient fallback rejects blocks without a mutable-root path', () => {
+  const out = parseCandidate(`Here's the new content for the manifest:
+
+\`\`\`
+# evals/eval-manifest.yaml
+cases:
+  - foo.md
+\`\`\`
+`);
+  // Path under evals/ is NOT a mutable root, so lenient should refuse.
+  assert.equal(out, null);
+});
+
+test('lenient fallback rejects tiny snippets', () => {
+  const out = parseCandidate(`Touch \`prompts/foo.md\`:
+
+\`\`\`
+tiny
+\`\`\`
+`);
+  assert.equal(out, null);
+});
