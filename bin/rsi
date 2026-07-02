@@ -19,6 +19,7 @@ const COMMANDS = {
   'signal add':   { desc: 'Add explicit signal', mod: 'signal-store' },
   'signal list':  { desc: 'List all signals', mod: 'signal-store' },
   'history':      { desc: 'Show mutation history', mod: 'history' },
+  'status':       { desc: 'Show last mutation-cycle status', mod: 'cycle-status' },
   'test sanity':   { desc: 'Verify harness structure', mod: 'test-sanity' },
   'cron install':  { desc: 'Install nightly cron', mod: 'cron' },
   'cron uninstall':{ desc: 'Remove nightly cron', mod: 'cron' },
@@ -63,7 +64,7 @@ function main() {
   if (args.length === 0) return usage();
 
   const cmd = args.slice(0, 2).join(' ');
-  const rest = args.slice(2);
+  const rest = args.slice(1);
 
   if (COMMANDS[cmd]) {
     const { mod } = COMMANDS[cmd];

@@ -1,0 +1,16 @@
+# Runtime artifacts — never commit
+logs/
+history/last-cycle.json
+signals/implicit/patterns-*.json
+signals/implicit/latest.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
