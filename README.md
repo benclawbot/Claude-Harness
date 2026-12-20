@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/project-house-hero.webp" alt="Claude Harness — an evaluation-driven, self-improving harness for Claude Code" width="100%" />
+  <img src="assets/project-house-ai-cover.webp" alt="Claude Harness — an evaluation-driven, self-improving harness for Claude Code" width="100%" />
 </p>
 
 <p align="center">
